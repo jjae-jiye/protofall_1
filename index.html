@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANITAS GRID</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- 메인 그리드 -->
+    <div class="grid">
+      <!-- 웹캠 영역 (가장 큰 사각형) -->
+      <div class="grid-item webcam" id="webcam-container">
+  <video id="webcam-video" autoplay playsinline muted></video>
+  <div class="webcam-overlay" id="webcam-overlay">
+    <div>SHAKE TO CLEAN<br/>THE VANITAS</div>
+  </div>
+</div>
+
+      
+      <!-- 텍스트 아이템들 -->
+      <div class="grid-item large">VANITAS</div>
+      <div class="grid-item medium">IS A</div>
+      <div class="grid-item small">LATIN</div>
+      <div class="grid-item small">WORD</div>
+      <div class="grid-item image"><img src="vanitas1.jpeg" alt=""></div>
+      <div class="grid-item wide">MEANING VANITY</div>
+      <div class="grid-item small">OR</div>
+      <div class="grid-item medium">EMPTINESS</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item small">REFERS</div>
+      <div class="grid-item small">TO</div>
+      <div class="grid-item image"><img src="vanitas2.jpeg" alt=""></div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">TRANSIENCE</div>
+      <div class="grid-item small">OF</div>
+      <div class="grid-item small">LIFE</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item image"><img src="vanitas3.jpeg" alt=""></div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">FUTILITY</div>
+      <div class="grid-item small">OF</div>
+      <div class="grid-item small">PLEASURE</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item image"><img src="vanitas4.jpeg" alt=""></div>
+      <div class="grid-item wide">WORLDLY ACHIEVEMENTS</div>
+      <div class="grid-item small">IT</div>
+      <div class="grid-item small">IS</div>
+      <div class="grid-item image"><img src="vanitas6.jpeg" alt=""></div>
+      <div class="grid-item small">A</div>
+      <div class="grid-item medium">GENRE</div>
+      <div class="grid-item small">OF</div>
+      <div class="grid-item small">STILL</div>
+      <div class="grid-item small">LIFE</div>
+      <div class="grid-item image"><img src="vanitas7.jpeg" alt=""></div>
+      <div class="grid-item medium">PAINTING</div>
+      <div class="grid-item small">THAT</div>
+      <div class="grid-item small">BECAME</div>
+      <div class="grid-item small">POPULAR</div>
+      <div class="grid-item image"><img src="vanitas8.jpeg" alt=""></div>
+      <div class="grid-item small">IN</div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">NETHERLANDS</div>
+      <div class="grid-item small">IN</div>
+      <div class="grid-item image"><img src="vanitas9.jpeg" alt=""></div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">SEVENTEENTH</div>
+      <div class="grid-item small">CENTURY</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item image"><img src="vanitas10.jpeg" alt=""></div>
+      <div class="grid-item medium">TYPICALLY</div>
+      <div class="grid-item small">FEATURES</div>
+      <div class="grid-item small">OBJECTS</div>
+      <div class="grid-item small">LIKE</div>
+      <div class="grid-item image"><img src="Vanitas11.jpeg" alt=""></div>
+      <div class="grid-item small">SKULLS</div>
+      <div class="grid-item small">HOURGLASSES</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item medium">WITHERED</div>
+      <div class="grid-item small">FLOWERS</div>
+      <div class="grid-item small">TO</div>
+      <div class="grid-item medium">SYMBOLIZE</div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">INEVITABILITY</div>
+      <div class="grid-item small">OF</div>
+      <div class="grid-item small">DEATH</div>
+      <div class="grid-item small">AND</div>
+      <div class="grid-item small">THE</div>
+      <div class="grid-item medium">PASSING</div>
+      <div class="grid-item small">OF</div>
+      <div class="grid-item small">TIME</div>
+    </div>
+
+    <!-- 하단 질문 입력 영역 -->
+    <footer class="input-area">
+      <form id="question-form">
+        <label for="question" class="prompt">what is your vanitas?</label>
+        <input type="text" id="question" placeholder="Type your answer..." autocomplete="off" />
+        <button type="submit">↵</button>
+      </form>
+    </footer>
+  </div>
+
+
+
+
+
+  
+<script src="script.js"></script>
+
+
+  <!-- 제스처 감지 p5.js 모션 -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.2/lib/p5.min.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,347 @@
+:root {
+  --bg: #000000;
+  --fg: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Space Grotesk", "Inter", "DIN Next", "Helvetica Neue", "Arial", sans-serif;
+  font-weight: 700;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 🔹 메인 그리드 - 불규칙 레이아웃 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 8px;
+  width: 100%;
+  height: 85%;
+  padding: 2vh 3vw;
+}
+
+/* 🔹 불규칙한 그리드 아이템들 */
+.grid-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: all 0.3s ease;
+  padding: 0.2em;
+  text-align: center;
+
+  /* ✅ 핵심 */
+  white-space: nowrap; /* 한 줄만 */
+  overflow: hidden; /* 박스 고정 */
+  flex-shrink: 0;
+
+  /* ✅ 이 줄 추가! 글씨 크기 전환도 부드럽게 */
+  transition: all 0.3s ease, font-size 0.6s ease;
+}
+
+
+
+
+/* 🔹 다양한 크기의 그리드 아이템들 */
+.grid-item.large {
+  grid-column: span 3;
+  grid-row: span 2;
+  font-size: 3.5vw;
+  line-height: 0.8;
+}
+
+.grid-item.medium {
+  grid-column: span 2;
+  grid-row: span 1;
+  font-size: 2.8vw;
+  line-height: 0.7;
+}
+
+.grid-item.small {
+  grid-column: span 1;
+  grid-row: span 1;
+  font-size: 2.2vw;
+  line-height: 0.6;
+}
+
+.grid-item.wide {
+  grid-column: span 4;
+  grid-row: span 1;
+  font-size: 2.5vw;
+  line-height: 0.7;
+}
+
+.grid-item.tall {
+  grid-column: span 1;
+  grid-row: span 3;
+  font-size: 2.8vw;
+  line-height: 0.8;
+}
+
+/* 🔹 웹캠 영역 */
+.grid-item.webcam {
+  grid-column: span 4;
+  grid-row: span 3;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.webcam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* 🔥 수정 시작 */
+  filter: grayscale(100%) contrast(1.1) brightness(0.95); /* 항상 흑백 유지 */
+  transition: none !important; /* 다른 효과로 덮이지 않게 */
+  /* 🔥 수정 끝 */
+
+  mix-blend-mode: lighten;
+}
+
+
+/* ✅ 대신 컨테이너에 흑백 필터 적용 */
+.grid-item.webcam {
+  grid-column: span 4;
+  grid-row: span 3;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  /* 👇 이 줄이 핵심 */
+  filter: grayscale(100%) contrast(1.1) brightness(0.95);
+}
+
+
+.webcam-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+  font-size: 1.5vw;
+  text-align: center;
+  z-index: 10;
+}
+
+/* 🔹 이미지 영역 */
+.grid-item.image {
+  background: transparent;
+  padding: 0;
+  overflow: hidden; /* ✅ 이미지 넘침 방지 */
+}
+
+.grid-item.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ✅ 비율 유지하며 박스 꽉 채움 */
+  object-position: center center; /* ✅ 중앙 정렬 */
+  filter: none !important; /* ✅ 흑백 제거 */
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+
+.grid-item.image img:hover {
+  transform: scale(1.05); /* ✅ 살짝 확대만 */
+  filter: grayscale(0.9) contrast(1.2) brightness(1);
+}
+
+
+
+/* 🔹 글자만 사라지고 박스는 유지 */
+.grid-item.contaminated {
+  opacity: 0;
+  filter: blur(6px) brightness(0);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+  background: transparent; /* 박스 유지 */
+}
+
+/* 🔹 닦을 때 다시 드러남 */
+.grid-item.cleaning {
+  opacity: 1;
+  filter: blur(0) brightness(1);
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+
+
+/* 🔹 하단 입력 영역 */
+.input-area {
+  height: 15%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0 4vw;
+}
+
+#question-form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.prompt {
+  font-size: 1.3vw;
+  text-transform: lowercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#question {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  font-size: 1.3vw;
+  color: var(--fg);
+  outline: none;
+  width: 30vw;
+  text-align: left;
+  font-family: inherit;
+  font-weight: 400;
+}
+
+#question::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+button {
+  background: none;
+  border: none;
+  color: var(--fg);
+  font-size: 1.3vw;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.6;
+}
+
+/* 🔹 웹캠 제스처 감지 효과 */
+.webcam-detected {
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 🔹 손 흔들기 감지 애니메이션 */
+.shake-detected {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+
+/* 🔹 오염 효과 애니메이션 – 불투명도 변경 없음 */
+.contamination-animation {
+  animation: contaminate 0.8s ease-in forwards;
+}
+
+@keyframes contaminate {
+  0%   { filter: blur(0px) brightness(1) contrast(1); }
+  100% { filter: blur(4px) brightness(0.85) contrast(0.95); }
+}
+
+
+
+
+
+#webcam-container {
+  position: relative;
+  z-index: 100;
+}
+
+#neural-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.grid-item.contaminated {
+  color: rgba(180, 180, 180, 0.5); /* 회색톤 글자 */
+  filter: blur(4px) brightness(0.7);
+  opacity: 1; /* 박스 유지 */
+  transition: color 1s ease, filter 1.2s ease;
+  background: rgba(255, 255, 255, 0.02); /* 희미한 잔광 유지 */
+}
+
+
+.grid-item.cleaning {
+  opacity: 1;
+  filter: blur(0) brightness(1);
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+
+/* 🔹 클릭 시 화면 깜빡임 효과 */
+@keyframes flash {
+  0% { background-color: rgba(255, 255, 255, 0); }
+  40% { background-color: rgba(255, 255, 255, 0.5); }
+  100% { background-color: rgba(255, 255, 255, 0); }
+}
+
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0);
+  pointer-events: none;
+  animation: flash 0.5s ease;
+  z-index: 9999;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
